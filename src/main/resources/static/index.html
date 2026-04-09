@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Real-Time Chat</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<main class="app-shell">
+    <section class="panel auth-panel" id="authPanel">
+        <div class="brand-side">
+            <div class="brand-mark">RT</div>
+            <p class="eyebrow">Java Mini Project</p>
+            <h1>Real-Time Chat</h1>
+            <p class="lede">Secure room conversations powered by Spring Boot, WebSocket, STOMP, and JPA.</p>
+            <div class="feature-list" aria-label="Project highlights">
+                <span>Live messaging</span>
+                <span>User login</span>
+                <span>Chat history</span>
+            </div>
+        </div>
+
+        <div class="auth-stack">
+            <form id="loginForm" class="card">
+                <div class="form-heading">
+                    <h2>Welcome back</h2>
+                    <p>Continue your conversation.</p>
+                </div>
+                <label>
+                    Username
+                    <input name="username" autocomplete="username" placeholder="sairaj" required>
+                </label>
+                <label>
+                    Password
+                    <input name="password" type="password" autocomplete="current-password" placeholder="Your password" required>
+                </label>
+                <button type="submit">Login</button>
+            </form>
+
+            <form id="registerForm" class="card">
+                <div class="form-heading">
+                    <h2>Create account</h2>
+                    <p>Start with a username and display name.</p>
+                </div>
+                <label>
+                    Display name
+                    <input name="displayName" autocomplete="name" placeholder="Sairaj Harpale" required maxlength="80">
+                </label>
+                <label>
+                    Username
+                    <input name="username" autocomplete="username" placeholder="sairaj_24" required minlength="3" maxlength="40">
+                </label>
+                <label>
+                    Password
+                    <input name="password" type="password" autocomplete="new-password" placeholder="Minimum 6 characters" required minlength="6">
+                </label>
+                <button type="submit">Create account</button>
+            </form>
+            <p class="status" id="authStatus"></p>
+        </div>
+    </section>
+
+    <section class="panel chat-panel hidden" id="chatPanel">
+        <header class="chat-header">
+            <div>
+                <p class="eyebrow" id="signedInAs">Signed in</p>
+                <h1 id="roomTitle">Chat Room</h1>
+            </div>
+            <button class="secondary" id="logoutButton">Logout</button>
+        </header>
+
+        <form id="roomForm" class="room-form">
+            <label>
+                Room
+                <input id="roomInput" value="general" maxlength="80" required>
+            </label>
+            <button type="submit" class="secondary">Join room</button>
+        </form>
+
+        <div class="messages" id="messages"></div>
+
+        <form id="messageForm" class="message-form">
+            <input id="messageInput" placeholder="Type a message" autocomplete="off" maxlength="1000" required>
+            <button type="submit">Send</button>
+        </form>
+        <p class="status" id="chatStatus"></p>
+    </section>
+</main>
+
+<script src="/webjars/sockjs-client/1.5.1/sockjs.min.js"></script>
+<script src="/webjars/stomp-websocket/2.3.4/stomp.min.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
